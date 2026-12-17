@@ -16,7 +16,14 @@ export type CaseStudy = {
   stack: string[];
   tags: string[];
   order: number;
+  testimonial?: Testimonial | null;
   content: string;
+};
+
+export type Testimonial = {
+  quote: string;
+  author: string;
+  title: string;
 };
 
 // Names of all case studies: "connectrix.md" -> "connectrix"
@@ -31,4 +38,12 @@ export function getCaseStudy(slug: string) {
 
   const { data, content } = matter(fs.readFileSync(file, "utf8"));
   return { ...data, slug, content } as CaseStudy;
+}
+
+// All case studies, sorted by the "order" field at the top of each file
+export function getAllCaseStudies() {
+  return getCaseStudySlugs()
+    .map((slug) => getCaseStudy(slug))
+    .filter((study): study is CaseStudy => study !== null)
+    .sort((a, b) => a.order - b.order);
 }

@@ -1,69 +1,160 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { getAllCaseStudies } from "@/lib/content";
 
-export default function Home() {
+// ✏️ Your details: edit text here, not in the layout below
+const profile = {
+  name: "Mohammad Naserldeen",
+  role: "Full Stack Software Engineer · Beirut, Lebanon",
+  headline: "I build web, mobile and AI-powered systems that real businesses run on.",
+  intro:
+    "Full stack engineer working with Laravel, Node.js, TypeScript, Next.js and Flutter. I take projects from business requirements to production, and my work is live with clients in Lebanon and Germany.",
+  email: "hamoudind227@gmail.com",
+  linkedin: "https://www.linkedin.com/in/mohammadnaserldeen",
+  github: "https://github.com/mhmdnd10",
+  cv: "/cv.pdf", // put your CV in the public/ folder as cv.pdf
+};
+
+const skills = [
+  { group: "Languages", items: ["PHP", "JavaScript", "TypeScript", "Dart", "Python", "SQL"] },
+  { group: "Backend", items: ["Laravel", "Node.js", "REST APIs", "Prisma", "Laravel Sanctum", "RBAC", "Queues & Jobs"] },
+  { group: "Frontend & Mobile", items: ["Next.js", "React", "Tailwind CSS", "Zod", "Flutter", "GetX"] },
+  { group: "AI", items: ["LLM Integration", "Claude API", "Gemini API"] },
+  { group: "Databases", items: ["PostgreSQL", "MySQL", "Database Design", "Indexing", "Transactions"] },
+  { group: "Architecture & Tools", items: ["System Design", "Clean Architecture", "SOLID", "Design Patterns", "Docker", "Linux", "Nginx", "Git"] },
+];
+
+const experience = [
+  {
+    role: "Software Engineering Trainee",
+    company: "SE2 Academy, Engineering Accelerator (1:1 mentorship)",
+    period: "Aug 2026 – Present",
+    description: "Building the backend of a full-stack Next.js application and practicing end-to-end system design, reviewed by senior engineers.",
+  },
+  {
+    role: "Flutter Developer Intern",
+    company: "BrainKets",
+    period: "May 2025 – Jul 2025",
+    description: "Built project and task management modules with dashboards and role-based access, from Figma to web, Android and iOS.",
+  },
+  {
+    role: "Full Stack Developer Intern",
+    company: "XpertBot Academy",
+    period: "Oct 2024 – Apr 2025",
+    description: "Developed Flutter apps backed by Laravel REST APIs with secure authentication, real-time notifications and MySQL.",
+  },
+];
+
+export default function HomePage() {
+  const studies = getAllCaseStudies();
+  const testimonials = studies.filter((s) => s.testimonial).map((s) => s.testimonial!);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="mx-auto max-w-4xl px-6 py-20 space-y-24">
+      {/* 1. Hero */}
+      <section className="space-y-6">
+        <div>
+          <p className="font-semibold">{profile.name}</p>
+          <p className="text-sm text-muted-foreground">{profile.role}</p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+        <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">{profile.headline}</h1>
+        <p className="max-w-2xl text-lg text-muted-foreground">{profile.intro}</p>
+        <div className="flex flex-wrap gap-3">
+          <a href="#work" className="rounded-md bg-foreground px-5 py-2.5 text-sm font-medium text-background">
+            See my work
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+          <a href={profile.cv} className="rounded-md border px-5 py-2.5 text-sm font-medium">
+            Download CV
           </a>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* 2. Projects */}
+      <section id="work" className="space-y-8">
+        <h2 className="text-2xl font-semibold">Selected work</h2>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {studies.map((study) => (
+            <Link
+              key={study.slug}
+              href={`/work/${study.slug}`}
+              className="group flex flex-col gap-4 rounded-xl border p-6 transition hover:shadow-md"
+            >
+              <div className="flex flex-wrap gap-2">
+                {study.tags.map((tag) => (
+                  <Badge key={tag} variant="secondary">{tag}</Badge>
+                ))}
+              </div>
+              <h3 className="text-xl font-semibold">{study.title}</h3>
+              <p className="text-sm text-muted-foreground">{study.summary}</p>
+              <p className="mt-auto text-sm font-medium group-hover:underline">Read case study →</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 3. Testimonials */}
+      <section className="space-y-8">
+        <h2 className="text-2xl font-semibold">What clients say</h2>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {testimonials.map((t) => (
+            <blockquote key={t.author} className="flex flex-col gap-4 rounded-xl border p-6">
+              <p className="italic">&ldquo;{t.quote}&rdquo;</p>
+              <footer className="mt-auto text-sm text-muted-foreground">
+                <span className="font-medium text-foreground">{t.author}</span>
+                <br />
+                {t.title}
+              </footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      {/* 4. Skills */}
+      <section className="space-y-8">
+        <h2 className="text-2xl font-semibold">Skills</h2>
+        <div className="grid gap-6 sm:grid-cols-2">
+          {skills.map((skill) => (
+            <div key={skill.group} className="space-y-3">
+              <h3 className="font-medium">{skill.group}</h3>
+              <div className="flex flex-wrap gap-2">
+                {skill.items.map((item) => (
+                  <Badge key={item} variant="outline">{item}</Badge>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 5. Experience */}
+      <section className="space-y-8">
+        <h2 className="text-2xl font-semibold">Experience</h2>
+        <div className="space-y-6">
+          {experience.map((job) => (
+            <div key={job.role} className="grid gap-1 sm:grid-cols-[180px_1fr] sm:gap-6">
+              <p className="text-sm text-muted-foreground">{job.period}</p>
+              <div className="space-y-1">
+                <h3 className="font-medium">{job.role}</h3>
+                <p className="text-sm text-muted-foreground">{job.company}</p>
+                <p className="text-sm">{job.description}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* 6. Contact */}
+      <section className="space-y-4">
+        <h2 className="text-2xl font-semibold">Let&apos;s work together</h2>
+        <p className="text-muted-foreground">
+          Open to full-time roles and freelance projects.
+        </p>
+        <div className="flex flex-wrap gap-6 text-sm font-medium">
+          <a href={`mailto:${profile.email}`} className="underline underline-offset-4">Email</a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">GitHub</a>
+        </div>
+      </section>
+    </main>
   );
 }

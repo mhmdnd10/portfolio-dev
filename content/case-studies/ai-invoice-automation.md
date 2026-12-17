@@ -2,26 +2,29 @@
 title: "AI Invoice Automation"
 slug: "ai-invoice-automation"
 subtitle: "Automated supplier invoice processing for a German logistics company"
-summary: "A system that reads, checks, numbers and files about 120 supplier invoices a month, from the inbox to the right OneDrive folder, live since December 1, 2026."
+summary: "A system that reads, checks, numbers and files about 120 supplier invoices a month for Kob's GmbH, from the inbox to the right OneDrive folder, live since December 1, 2026."
 role: "Solo Developer"
 type: "Web dashboard + background worker + AI extraction"
 status: "Live since December 1, 2026"
-client: "Logistics company in Germany"
+client: "Kob's GmbH, Germany"
 stack: ["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Microsoft Graph", "Claude API", "Docker", "Caddy"]
 tags: ["AI Engineering", "Automation", "Full-Stack"]
 featured: true
 order: 1
 cover: "/images/case-studies/ai-invoice-automation/cover.png"
-testimonial: null
+testimonial:
+  quote: "He asked very precisely how we actually work before building anything, instead of building something that doesn't fit our day-to-day."
+  author: "Dr. Batol Kobeissi"
+  title: "Managing Director, Kob's GmbH"
 ---
 
-I designed, built and deployed a system that reads, checks, numbers and files about 120 supplier invoices a month for a German logistics company, live since December 1, 2026.
+I designed, built and deployed a system that reads, checks, numbers and files about 120 supplier invoices a month for Kob's GmbH, a German logistics company, live since December 1, 2026.
 
 ## At a glance
 
 |  |  |
 | --- | --- |
-| **Client** | Logistics company in Germany (parcel delivery subcontractor with its own vehicle fleet) |
+| **Client** | Kob's GmbH, Germany (parcel delivery subcontractor with its own vehicle fleet) |
 | **My role** | Solo developer: requirements, system design, development, deployment, support |
 | **Timeline** | About 6 weeks from first requirements to go-live, plus a one-month test phase |
 | **Live since** | December 1, 2026 |
@@ -109,4 +112,8 @@ The system has run live since December 1, 2026, and the client went from filing 
 
 ## Client testimonial
 
-> *Pending: requested from the client.*
+> Before the system, every incoming invoice had to be renamed, filed and numbered by hand — with around 120 invoices a month, that alone took about three hours, plus my own daily work on top. Since December the system does it: invoices are read from the mailbox, filed and numbered automatically, and I only check them.
+>
+> What I appreciated most about working with him: he asked very precisely how we actually work before building anything, instead of building something that doesn't fit our day-to-day. And for every extension he was upfront about what was possible and what it would cost, so I could decide for myself what was worth it.
+>
+> **Dr. Batol Kobeissi**, Managing Director, Kob's GmbH
